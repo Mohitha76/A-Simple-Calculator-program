@@ -1,0 +1,34 @@
+def add(n1,n2):
+    return n1+n2
+def sub(n1,n2):
+    return n1-n2   
+def mul(n1,n2):
+    return n1*n2    
+def div(n1,n2):
+    return n1/n2    
+def squ(n1,n2):
+    return n1**n2 
+operations = {
+    '+':add,
+    '-':sub,
+    '*':mul,
+    '/':div,
+    '**':squ
+}  
+num1 = int(input("enter first number:"))
+result = 0
+boool = True
+while boool:
+    num2 = int(input("enter second number:"))
+    for i in operations:
+        print(i)
+    op = input('enter ur operation:')
+    re = operations[op]
+    result=float(re(num1,num2))
+    print(f'{num1} {op} {num2} is : {result}')
+    choice = input('Type \'y\'if u want to continue with result. OR Type \'n\' to start new calculation.')
+    if choice == 'y':
+        num1 = result
+        print(f'currently ur num1 is {result} ')
+    else:
+        boool = False
